@@ -1,0 +1,83 @@
+// Current gradle version 6.5.
+
+plugins {
+    id 'net.ltgt.errorprone' apply false version "4.2.0"
+    id "com.gradleup.shadow" version "8.3.6"
+}
+
+subprojects {
+    apply plugin: 'java'
+    apply plugin: 'maven-publish'
+    apply plugin: 'idea'
+
+    apply plugin: 'net.ltgt.errorprone'
+    apply plugin: 'com.gradleup.shadow'
+
+    group = 'com.google.tsunami'
+    version = '0.1.1-SNAPSHOT' // Current Tsunami version
+
+    repositories {
+        maven { // The google mirror is less flaky than mavenCentral()
+            url 'https://maven-central.storage-download.googleapis.com/repos/central/data/'
+        }
+
+        mavenCentral()
+        mavenLocal()
+    }
+
+    if (rootProject.properties.get('errorProne', true)) {
+        dependencies {
+            errorprone "com.google.errorprone:error_prone_core:2.38.0"
+            errorproneJavac 'com.google.errorprone:javac:9+181-r4173-1'
+        }
+
+        // Disable ErrorProne for all generated codes.
+        tasks.withType(JavaCompile).configureEach {
+            options.errorprone.disableWarningsInGeneratedCode = false
+            options.errorprone.excludedPaths = '.*/build/generated/.*'
+        }
+    } else {
+        // Disable Error Prone
+        allprojects {
+            afterEvaluate { project ->
+                project.tasks.withType(JavaCompile) {
+                    options.errorprone.enabled = false
+                }
+            }
+        }
+    }
+
+    plugins.withId('java') {
+        sourceCompatibility = JavaVersion.VERSION_21
+        targetCompatibility = JavaVersion.VERSION_21
+
+        java.withJavadocJar()
+        java.withSourcesJar()
+
+        jar.manifest {
+            attributes('Implementation-Title': name,
+                    'Implementation-Version': version,
+                    'Built-By': System.getProperty('user.name'),
+                    'Built-JDK': System.getProperty('java.version'),
+                    'Source-Compatibility': sourceCompatibility,
+                    'Target-Compatibility': targetCompatibility)
+        }
+
+        // Log stacktrace to console when test fails.
+        test {
+            testLogging {
+                exceptionFormat = 'full'
+                showExceptions true
+                showCauses true
+                showStackTraces true
+            }
+            maxHeapSize = '1500m'
+        }
+    }
+
+    plugins.withId('maven-publish') {
+        shadowJar {
+            archiveClassifier = null
+        }
+    }
+}
