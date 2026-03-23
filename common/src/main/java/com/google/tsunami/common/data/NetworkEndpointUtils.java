@@ -249,10 +249,7 @@ public final class NetworkEndpointUtils {
             .setPort(Port.newBuilder().setPortNumber(port))
             .build();
       case IP_HOSTNAME:
-        return networkEndpoint.toBuilder()
-            .setType(NetworkEndpoint.Type.IP_HOSTNAME_PORT)
-            .setPort(Port.newBuilder().setPortNumber(port))
-            .build();
+        return null;
       case IP_PORT:
       case HOSTNAME_PORT:
       case IP_HOSTNAME_PORT:
