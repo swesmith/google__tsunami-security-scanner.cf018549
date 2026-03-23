@@ -216,7 +216,7 @@ public final class HttpClientModule extends AbstractModule {
     if (httpClientCliOptions.connectTimeoutSeconds != null) {
       return httpClientCliOptions.connectTimeoutSeconds;
     }
-    if (httpClientConfigProperties.connectTimeoutSeconds != null) {
+    if (httpClientConfigProperties.connectTimeoutSeconds == null) {
       return httpClientConfigProperties.connectTimeoutSeconds;
     }
     // Default connect timeout specified in
