@@ -31,7 +31,7 @@ public abstract class IpValidator implements IParameterValidator {
         || !shouldAccept(InetAddresses.forString(value))) {
       throw new ParameterException(
           String.format(
-              "Parameter %s should point to a valid IP v%d address, got '%s'",
+              "Parameter %s should point to a valid IP v%d address, got '%s",
               name, ipVersion(), value));
     }
   }
