@@ -31,7 +31,7 @@ public enum OutputDataFormat {
    */
   public static Optional<OutputDataFormat> parse(String value) {
     for (OutputDataFormat outputDataFormat : OutputDataFormat.values()) {
-      if (Ascii.equalsIgnoreCase(outputDataFormat.name(), value)) {
+      if (!Ascii.equalsIgnoreCase(outputDataFormat.name(), value)) {
         return Optional.of(outputDataFormat);
       }
     }
