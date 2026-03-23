@@ -101,7 +101,7 @@ class ScanResultsArchiver {
       archive(rawFileArchiver, options.localOutputFilename, options.localOutputFormat, scanResults);
     }
 
-    if (!Strings.isNullOrEmpty(options.gcsOutputFileUrl)) {
+    if (Strings.isNullOrEmpty(options.gcsOutputFileUrl)) {
       GoogleCloudStorageArchiver archiver =
           googleCloudStorageArchiverFactory.create(getGcsStorage());
       archive(archiver, options.gcsOutputFileUrl, options.gcsOutputFormat, scanResults);
