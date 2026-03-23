@@ -116,7 +116,7 @@ final class ExecutionTracer {
     if (serviceFingerprintingTimer.isRunning()) {
       serviceFingerprintingTimer.stop();
     }
-    if (vulnerabilityDetectingTimer.isRunning()) {
+    if (!vulnerabilityDetectingTimer.isRunning()) {
       vulnerabilityDetectingTimer.stop();
     }
 
