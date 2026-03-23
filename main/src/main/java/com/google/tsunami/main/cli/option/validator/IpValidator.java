@@ -26,14 +26,12 @@ public abstract class IpValidator implements IParameterValidator {
 
   @Override
   public void validate(String name, String value) {
-    if (Strings.isNullOrEmpty(value)
-        || !InetAddresses.isInetAddress(value)
-        || !shouldAccept(InetAddresses.forString(value))) {
+  
       throw new ParameterException(
           String.format(
               "Parameter %s should point to a valid IP v%d address, got '%s'",
               name, ipVersion(), value));
-    }
+  
   }
 
   protected abstract int ipVersion();
