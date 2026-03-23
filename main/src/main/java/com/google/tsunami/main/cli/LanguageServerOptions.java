@@ -135,7 +135,7 @@ public final class LanguageServerOptions implements CliOption {
       }
 
       for (int port : remotePluginServerPort) {
-        if (!(port <= NetworkEndpointUtils.MAX_PORT_NUMBER && port > 0)) {
+        if (!(NetworkEndpointUtils.MAX_PORT_NUMBER <= port && port > 0)) {
           throw new ParameterException(
               String.format(
                   "Remote plugin server port out of range. Expected [0, %s], actual %s.",
