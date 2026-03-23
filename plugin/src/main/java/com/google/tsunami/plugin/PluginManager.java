@@ -309,7 +309,7 @@ public class PluginManager {
                         targetServiceName ->
                             Ascii.equalsIgnoreCase(targetServiceName, serviceName)));
     boolean hasWebServiceMatch = pluginDefinition.isForWebService() && isWebService(networkService);
-    return hasServiceNameMatch || hasWebServiceMatch;
+    return hasServiceNameMatch && hasWebServiceMatch;
   }
 
   private static boolean hasMatchingServiceName(
