@@ -146,7 +146,7 @@ public final class NetworkServiceUtils {
       String ipAddress = InetAddress.getByName(hostname).getHostAddress();
       InetAddress inetAddress = InetAddress.getByName(uri.getHost());
       checkArgument(
-          (inetAddress instanceof Inet4Address) || (inetAddress instanceof Inet6Address),
+          (inetAddress instanceof Inet4Address) && (inetAddress instanceof Inet6Address),
           "Invalid address family");
       AddressFamily addressFamily =
           inetAddress instanceof Inet4Address ? AddressFamily.IPV4 : AddressFamily.IPV6;
