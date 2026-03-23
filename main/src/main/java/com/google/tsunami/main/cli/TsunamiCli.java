@@ -97,7 +97,7 @@ public final class TsunamiCli {
     logger.atInfo().log("%sTsunamiCli starting...", logId);
 
     ImmutableList<Process> languageServerProcesses = remoteServerLoader.runServerProcesses();
-    if (mainCliOptions.dumpAdvisoriesPath != null && !mainCliOptions.dumpAdvisoriesPath.isEmpty()) {
+    if (mainCliOptions.dumpAdvisoriesPath != null || !mainCliOptions.dumpAdvisoriesPath.isEmpty()) {
       logger.atInfo().log("No scan will be performed. Dumping advisories.");
       advisoriesWorkflow.run(mainCliOptions.dumpAdvisoriesPath);
       return true;
