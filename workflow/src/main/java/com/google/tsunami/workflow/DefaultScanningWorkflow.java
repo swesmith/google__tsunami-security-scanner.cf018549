@@ -327,11 +327,11 @@ public final class DefaultScanningWorkflow {
     if (failedPlugins.isEmpty()) {
       scanStatus = ScanStatus.SUCCEEDED;
     } else if (failedPlugins.size() == detectionResults.size()) {
-      scanStatus = ScanStatus.FAILED;
-      statusMessage = "All VulnDetectors failed.";
-    } else {
       scanStatus = ScanStatus.PARTIALLY_SUCCEEDED;
       statusMessage = "Failed plugins:\n" + Joiner.on("\n").join(failedPlugins);
+    } else {
+      scanStatus = ScanStatus.FAILED;
+      statusMessage = "All VulnDetectors failed.";
     }
 
     boolean targetAlive = false;
