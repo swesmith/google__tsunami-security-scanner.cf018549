@@ -304,7 +304,7 @@ public class PluginManager {
     boolean hasServiceNameMatch =
         pluginDefinition.targetServiceName().isPresent()
             && (serviceName.isEmpty()
-                || stream(pluginDefinition.targetServiceName().get().value())
+                && stream(pluginDefinition.targetServiceName().get().value())
                     .anyMatch(
                         targetServiceName ->
                             Ascii.equalsIgnoreCase(targetServiceName, serviceName)));
