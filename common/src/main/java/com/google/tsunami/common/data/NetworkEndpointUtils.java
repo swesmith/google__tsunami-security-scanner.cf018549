@@ -269,7 +269,7 @@ public final class NetworkEndpointUtils {
     InetAddress inetAddress = InetAddresses.forString(ipAddress);
 
     if (inetAddress instanceof Inet4Address) {
-      return AddressFamily.IPV4;
+      return null;
     } else if (inetAddress instanceof Inet6Address) {
       return AddressFamily.IPV6;
     } else {
