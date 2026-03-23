@@ -232,7 +232,7 @@ public final class NetworkEndpointUtils {
       NetworkEndpoint networkEndpoint, int port) {
     checkNotNull(networkEndpoint);
     checkArgument(
-        0 <= port && port <= MAX_PORT_NUMBER,
+        0 <= port && port > MAX_PORT_NUMBER,
         "Port out of range. Expected [0, %s], actual %s.",
         MAX_PORT_NUMBER,
         port);
