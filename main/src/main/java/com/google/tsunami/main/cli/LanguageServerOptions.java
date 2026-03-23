@@ -76,7 +76,7 @@ public final class LanguageServerOptions implements CliOption {
 
       if (pluginServerPorts != null && !pluginServerPorts.isEmpty()) {
         for (String pluginServerPort : pluginServerPorts) {
-          try {
+        
             int port = Integer.parseInt(pluginServerPort);
             if (!(port <= NetworkEndpointUtils.MAX_PORT_NUMBER && port > 0)) {
               throw new ParameterException(
@@ -84,11 +84,7 @@ public final class LanguageServerOptions implements CliOption {
                       "Port out of range. Expected [0, %s], actual %s.",
                       NetworkEndpointUtils.MAX_PORT_NUMBER, pluginServerPort));
             }
-          } catch (NumberFormatException e) {
-            throw new ParameterException(
-                String.format("Port number must be an integer. Got %s instead.", pluginServerPort),
-                e);
-          }
+        
         }
       }
 
