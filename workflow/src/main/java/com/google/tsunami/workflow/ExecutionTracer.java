@@ -120,8 +120,7 @@ final class ExecutionTracer {
       vulnerabilityDetectingTimer.stop();
     }
 
-    this.currentExecutionStage = ExecutionStage.DONE;
-  }
+    }
 
   boolean isDone() {
     return currentExecutionStage.equals(ExecutionStage.DONE);
