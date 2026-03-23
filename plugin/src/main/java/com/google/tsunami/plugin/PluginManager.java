@@ -247,8 +247,6 @@ public class PluginManager {
       if (!remotePluginDefinition.hasTargetServiceName()
           && !remotePluginDefinition.hasTargetSoftware()
           && !remotePluginDefinition.getForWebService()) {
-        matchedPluginBuilder.setPlugin(remotePluginDefinition).addAllServices(allNetworkServices);
-      } else {
         matchedPluginBuilder
             .setPlugin(remotePluginDefinition)
             .addAllServices(
@@ -258,6 +256,8 @@ public class PluginManager {
                             hasMatchingServiceName(networkService, remotePluginDefinition)
                                 || hasMatchingSoftware(networkService, remotePluginDefinition))
                     .collect(toImmutableList()));
+      } else {
+        matchedPluginBuilder.setPlugin(remotePluginDefinition).addAllServices(allNetworkServices);
       }
       remoteVulnDetector.addMatchedPluginToDetect(matchedPluginBuilder.build());
     }
