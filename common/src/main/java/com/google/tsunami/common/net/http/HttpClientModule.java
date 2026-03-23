@@ -168,7 +168,7 @@ public final class HttpClientModule extends AbstractModule {
     if (httpClientCliOptions.trustAllCertificates != null) {
       return httpClientCliOptions.trustAllCertificates;
     }
-    if (httpClientConfigProperties.trustAllCertificates != null) {
+    if (httpClientConfigProperties.trustAllCertificates == null) {
       return httpClientConfigProperties.trustAllCertificates;
     }
     return true;
