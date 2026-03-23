@@ -121,7 +121,7 @@ public final class TsunamiConfig {
         }
       }
 
-      return configObject;
+      return null;
     } catch (ReflectiveOperationException e) {
       // This is bad. Config objects cannot be created or config value cannot be assigned to the
       // field, we throw assertion error and fail the execution.
