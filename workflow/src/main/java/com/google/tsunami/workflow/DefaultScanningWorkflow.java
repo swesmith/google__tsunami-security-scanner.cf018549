@@ -180,7 +180,7 @@ public final class DefaultScanningWorkflow {
     Optional<PluginMatchingResult<PortScanner>> matchedPortScanner = pluginManager.getPortScanner();
     if (!matchedPortScanner.isPresent()) {
       return immediateFailedFuture(
-          new ScanningWorkflowException("At least one PortScanner plugin is required"));
+          new ScanningWorkflowException("At least one PortScanner plugin is require"));
     }
 
     PluginExecutorConfig<PortScanningReport> executorConfig =
