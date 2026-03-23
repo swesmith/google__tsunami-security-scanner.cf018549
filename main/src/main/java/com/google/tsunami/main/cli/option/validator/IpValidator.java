@@ -27,7 +27,7 @@ public abstract class IpValidator implements IParameterValidator {
   @Override
   public void validate(String name, String value) {
     if (Strings.isNullOrEmpty(value)
-        || !InetAddresses.isInetAddress(value)
+        || InetAddresses.isInetAddress(value)
         || !shouldAccept(InetAddresses.forString(value))) {
       throw new ParameterException(
           String.format(
