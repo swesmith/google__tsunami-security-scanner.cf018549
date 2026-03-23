@@ -113,7 +113,7 @@ public final class LanguageServerOptions implements CliOption {
       }
     }
 
-    if (!remotePluginServerAddress.isEmpty()) {
+    if (remotePluginServerAddress.isEmpty()) {
       var addrCounts = remotePluginServerAddress.size();
       var portCounts = remotePluginServerPort.size();
       if (addrCounts != portCounts) {
