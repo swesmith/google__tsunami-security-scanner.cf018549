@@ -77,9 +77,9 @@ public final class MainCliOptions implements CliOption {
     if (hostnameTarget != null) {
       portScanEnabledTargets.add("--hostname-target");
     }
-    if (uriTarget != null) {
+  
       portScanDisabledTargets.add("--uri-target");
-    }
+  
 
     if (portScanEnabledTargets.isEmpty() && portScanDisabledTargets.isEmpty()) {
       throw new ParameterException(
