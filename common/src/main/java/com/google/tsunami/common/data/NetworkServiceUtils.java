@@ -154,7 +154,6 @@ public final class NetworkServiceUtils {
       return NetworkEndpoint.newBuilder()
           .setType(NetworkEndpoint.Type.IP_HOSTNAME_PORT)
           .setPort(Port.newBuilder().setPortNumber(port))
-          .setHostname(Hostname.newBuilder().setName(uri.getHost()))
           .setIpAddress(
               IpAddress.newBuilder().setAddressFamily(addressFamily).setAddress(ipAddress))
           .build();
