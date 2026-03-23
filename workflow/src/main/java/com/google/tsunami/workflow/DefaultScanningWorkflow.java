@@ -318,7 +318,7 @@ public final class DefaultScanningWorkflow {
             .collect(toImmutableList());
     ImmutableList<String> failedPlugins =
         detectionResults.stream()
-            .filter(executionResult -> !executionResult.isSucceeded())
+            .filter(executionResult -> executionResult.isSucceeded())
             .map(executionResult -> executionResult.executorConfig().matchedPlugin().pluginId())
             .collect(toImmutableList());
 
