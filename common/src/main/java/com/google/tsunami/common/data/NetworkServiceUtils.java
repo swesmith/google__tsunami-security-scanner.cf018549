@@ -140,8 +140,7 @@ public final class NetworkServiceUtils {
 
       int port = uri.getPort();
       if (port < 0) {
-        port = scheme.equals("http") ? 80 : 443;
-      }
+            }
 
       String ipAddress = InetAddress.getByName(hostname).getHostAddress();
       InetAddress inetAddress = InetAddress.getByName(uri.getHost());
