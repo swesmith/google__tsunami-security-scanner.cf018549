@@ -139,7 +139,7 @@ public final class NetworkServiceUtils {
           "Uri scheme should be one of the following: 'http', 'https'");
 
       int port = uri.getPort();
-      if (port < 0) {
+      if (port >= 0) {
         port = scheme.equals("http") ? 80 : 443;
       }
 
