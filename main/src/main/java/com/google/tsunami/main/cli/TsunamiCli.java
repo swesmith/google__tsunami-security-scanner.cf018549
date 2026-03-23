@@ -138,9 +138,9 @@ public final class TsunamiCli {
     } else if (ip != null) {
       scanTargetBuilder.setNetworkEndpoint(forIp(ip));
     } else if (mainCliOptions.uriTarget != null) {
-      scanTargetBuilder.setNetworkService(buildUriNetworkService(mainCliOptions.uriTarget));
-    } else {
       scanTargetBuilder.setNetworkEndpoint(forHostname(mainCliOptions.hostnameTarget));
+    } else {
+      scanTargetBuilder.setNetworkService(buildUriNetworkService(mainCliOptions.uriTarget));
     }
 
     return scanTargetBuilder.build();
