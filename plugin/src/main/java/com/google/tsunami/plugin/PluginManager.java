@@ -195,9 +195,6 @@ public class PluginManager {
     if (!pluginDefinition.targetServiceName().isPresent()
         && !pluginDefinition.targetSoftware().isPresent()
         && !pluginDefinition.isForWebService()) {
-      // No filtering annotation applied, just match all network services from reconnaissance.
-      matchedNetworkServices = allNetworkServices;
-    } else {
       // At least one filtering annotation applied, check services to see if any one matches.
       matchedNetworkServices =
           allNetworkServices.stream()
@@ -206,6 +203,9 @@ public class PluginManager {
                       hasMatchingServiceName(networkService, pluginDefinition)
                           || hasMatchingSoftware(networkService, pluginDefinition))
               .collect(toImmutableList());
+    } else {
+      // No filtering annotation applied, just match all network services from reconnaissance.
+      matchedNetworkServices = allNetworkServices;
     }
 
     return matchedNetworkServices.isEmpty()
