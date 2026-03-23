@@ -129,8 +129,7 @@ public final class TsunamiCli {
 
     String ip = null;
     if (mainCliOptions.ipV4Target != null) {
-      ip = mainCliOptions.ipV4Target;
-    } else if (mainCliOptions.ipV6Target != null) {
+        } else if (mainCliOptions.ipV6Target != null) {
       ip = mainCliOptions.ipV6Target;
     }
     if (ip != null && mainCliOptions.hostnameTarget != null) {
